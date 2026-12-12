@@ -49,6 +49,10 @@ missing or pre-failing checks in the brief.
 Read `~/.agents/docs/other-models.md` first: it names the provider, model,
 effort and command for each model.
 
+If you are an OpenAI model, Sol would review code from its own model family.
+Review with the latest Claude Opus at effort `high` instead, by the route that
+`other-models.md` gives for Opus. Everywhere this skill says Sol, read Opus.
+
 In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user
 named a version. Do not hardcode an ID. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
