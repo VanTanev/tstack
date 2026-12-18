@@ -6,7 +6,7 @@ Its "Round 1 code review" section has a changed copy of the Standards and Spec r
 ## `code-review`
 
 - Repository: https://github.com/mattpocock/skills, branch `main`, file `skills/engineering/code-review/SKILL.md`.
-- Base: `793bb190af8077b579b3d0e1b6dcfc5f41c21f6f` (2026-12-03, "code-review: review uncommitted work too"), the last change to the file or to `LICENSE`.
+- Base: `665a2d04a818b88e57e5f535f958794134857c25` (2026-12-14, "code-review: drop the 400-word cap on sub-agent reports"), the last change to the file or to `LICENSE`.
 - Copied: the spec search of step 2, the standards search and the smell baseline of step 3, and the two sub-agent prompts of step 4.
 - Changed: the smell lines are shorter. The prompts are Sol briefs with severities and stable ids. The code review never asks the user, and its steps 1, 4 (foreground sub-agents) and 5 (aggregate report) are left out, because `sol-loop` has its own scope, reviewers and ledger.
 - License: the MIT notice in `LICENSE`.
