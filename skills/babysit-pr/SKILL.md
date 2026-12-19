@@ -14,6 +14,9 @@ Never write your own polling or `sleep` loop. Use one watcher per PR:
   handing off, blocking, or asking the user a question. Only the thread that
   owns the PR watches it: a delegated child (a reviewer, a Sol round) never
   calls `watch_pull_request`.
+  If the PR has no automatic checks or pending bot reviews (for example, a repo
+  whose workflows are manual `workflow_dispatch` only), do not dispatch a
+  workflow by hand or call `watch_pull_request`; report the PR ready instead.
 - **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|reviewed|green|any-change]`
   from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
   input). `ready` (default) waits for green required checks, a Greptile or
