@@ -13,21 +13,19 @@ immediately.
 
 ## Reviewer
 
-Read `~/.agents/docs/other-models.md` first: it names the provider, model,
-effort and command for each model.
+Read `~/.agents/docs/other-models.md` first: it names the reviewer of
+`sol-loop`, and the provider, model, effort and command for each model.
 
-Use OpenAI's latest GPT Sol model unless the user names another model. If you
-are an OpenAI model, Sol would review code from its own model family: review
-with the latest Claude Opus at effort `high` instead, by the route that
-`other-models.md` gives for Opus. Everywhere this skill says Sol, read Opus.
+Use that reviewer unless the user names another model.
 
-- **In T3 Code:** call `orchestrator_capabilities` and pick the latest Sol;
-  never hardcode a model ID. Start every reviewer with `delegate_task`
-  (`role: "review"`, `mode: "async"`), with a new `clientRequestId` for each
-  reviewer, and save its `taskId`. Never review through `t3_thread_send`,
-  `create_threads`, or `t3_thread_launch`.
-- **Outside T3 Code:** use a native Sol subagent and keep its ID.
-- If no route runs Sol, report the blocker. Never substitute another model.
+- **In T3 Code:** start every reviewer with `delegate_task` (`role: "review"`,
+  `mode: "async"`), with a new `clientRequestId` for each reviewer, and save
+  its `taskId`. Never review through `t3_thread_send`, `create_threads`, or
+  `t3_thread_launch`.
+- **Outside T3 Code:** run the reviewer by the route that `other-models.md`
+  gives, and keep its session ID.
+- If no route runs the reviewer, report the blocker. Never substitute another
+  model.
 
 Reviewers never start subagents. While a review runs, leave the scoped files
 alone and wait for every notice; never poll. A timeout, error, or missing reply
@@ -40,7 +38,7 @@ the ledger.
   concurrency, or if the user asks).
 - Stop early if a round only has nits, or if your edits are only docs,
   comments, formatting, or deleting redundant tests.
-- One loop reviewer a round. Round 1 also runs one code review: two more Sol
+- One loop reviewer a round. Round 1 also runs one code review: two more
   reviewers, Standards and Spec (see "Round 1 code review").
 - Keep a ledger of every finding: id, severity, and outcome.
 
@@ -76,7 +74,7 @@ S1 [blocker|should|nit] <file>:<line> <issue>. Fix: <suggestion>
 
 ### Round 1 code review
 
-Round 1 also starts two Sol reviewers by the route above, at the same time as
+Round 1 also starts two reviewers by the route above, at the same time as
 the round 1 reviewer: Standards checks the diff against the repo's documented
 standards, and Spec checks it against the issue or spec. They run one time.
 Later rounds check their fixes with the open ids.
